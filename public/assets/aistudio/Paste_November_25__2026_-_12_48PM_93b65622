@@ -1,0 +1,1868 @@
+# **PRD: Power BI Studio – Color Theme & Dashboard Preview Web App**
+
+**Complete Vibe-Coding Build Specification**
+
+Inspired by Power BI Studio's Theme Studio — a browser-based visual dashboard theme designer with live previews, beautiful color palettes, and exportable Power BI themes.
+
+I reviewed the website's publicly surfaced information and your two screenshots. The core experience you want to recreate is the polished theme-design workspace: users select colors, see a dashboard preview transform instantly, explore color combinations, and export a theme.
+
+Your screenshots particularly highlight the design language that should be recreated:
+
+- Soft pastel backgrounds surrounding the dashboard workspace.
+- White or very lightly tinted chart cards with subtle shadows and rounded corners.
+- One dominant accent color that changes the entire dashboard identity.
+- Light, carefully balanced chart colors that don't overpower the dashboard.
+- Minimal borders, clean typography, compact controls, and professional spacing.
+- A realistic dashboard preview instead of a simple collection of color swatches.
+
+Power BI Studio's publicly described Theme Studio includes palette selection, image-based palette extraction, theme generation, live dashboard previews, and exportable theme files. These are the key functional elements to use as the reference.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://powerbistudio.com\&sz=32)
+
+Power BI Themes, Templates and Guides+1
+
+
+
+[Power BI JSON Report Theme Generator by BIBB | BIBB](https://images.openai.com/static-rsc-4/v1OY9imEZ__lNAy9H_ZhprgIi9SUTfPqT7wDxSFz9V0_0O5myGKYNdnOq-Cz0XEyrFI-acvntuzl162sIOMA2_ZBW8B_DMAHE5NCnR2uE61QCX08qwyFqw5lioeqPj1kv0m3IzcLwB2TzNnYKinct0m5GZpLQHV-4QzvnSnC8FU?purpose=inline)
+
+## **1. Project Overview**
+
+# **Project: ColorStudio BI**
+
+A professional browser-based Power BI theme designer.
+
+**Platform**
+
+Web application
+
+**Access**
+
+Free · No account
+
+**Payment**
+
+No payments
+
+**Primary export**
+
+Power BI `.json` theme
+
+**Processing**
+
+Browser-first
+
+**Responsive**
+
+Desktop, tablet
+
+### **Project goal**
+
+Build a fully functional web application where users can design beautiful Power BI themes without manually editing JSON.
+
+The user should be able to:
+
+1. Open the website immediately.
+2. See an attractive theme-design workspace.
+3. Select a predefined color palette.
+4. Customize every color.
+5. Preview the colors on a realistic multi-chart dashboard.
+6. Change the entire dashboard appearance instantly.
+7. Generate palettes from uploaded images.
+8. Explore professionally designed presets.
+9. Customize dashboard styling.
+10. Download valid Power BI theme JSON files.
+11. Copy colors and JSON to clipboard.
+12. Generate random palettes.
+13. Save themes locally without accounts.
+14. Import existing Power BI theme JSON files.
+15. Undo and redo modifications.
+
+No login, no signup, no payment, no subscriptions, no premium restrictions.
+
+## **2. Website Reference**
+
+Reference website
+
+[https://powerbistudio.com/studio](https://powerbistudio.com/studio?utm_source=chatgpt.com)
+
+Use the reference to study its theme-studio layout, visual design, interaction patterns and dashboard previews.
+
+The website should be inspired by the reference's overall design and functionality, but use original branding, original code and original assets.
+
+### **Visual reference from your screenshots**
+
+[Honeydew Color Palette Ideas (21 Picks + Hex)](https://images.openai.com/static-rsc-4/goCod1yh8C3nHBRrIfQfdIVrTYw_VpVRbl954jimcWgNiy9BtGCURBouNCsvvyt-t_O8WvwTvQjcswd9mH_yvJgTxnpaLklHEppuqbadtuVAKh1Hhu4TRSLHUwVUMtLxskuFESJ_-5jA2FjJjTgdIGo4GXEDW9XOrP3rDsqsXFc?purpose=inline)
+
+**Green theme**
+
+Muted sage workspace, green accent, soft green chart fills.
+
+[SaaS Analytics Overview Dashboard by Shova Ghosh on Dribbble](https://images.openai.com/static-rsc-4/LVyW1ADzTNKigIUCmwHQsaUPm84ClOhaj9Xjq_3PIFXwv_j-wy4DAJnd7sXYtWGwQ3SB5a8YSEQbC2WJlHUIXZ0i93Ey-rCUBd4_DKeHpNB2PR7PiNglC4Kb7wyP0ZMzsYZRF9mWdrz7DTRQmU-07aoeHLARlZ7wW99sZgYeKoA?purpose=inline)
+
+**Orange theme**
+
+Light gray background, coral orange accent and subtle warm chart colors.
+
+The two uploaded screenshots are the primary visual reference for the dashboard preview. The dashboard should look almost identical in layout, card structure, spacing, chart positioning and proportions while changing colors according to the selected theme.
+
+# **3. UI/UX Design System**
+
+## **3.1 Design philosophy**
+
+The design must feel like a premium SaaS design tool rather than a traditional settings page.
+
+Design keywords:
+
+`Minimal` · `Elegant` · `Professional` · `Colorful` · `Interactive` · `Modern` · `Lightweight`
+
+### **Layout structure**
+
+[Palettify: Redefining Web Design with Complete Themes and Instant Previews](https://images.openai.com/static-rsc-4/mQPupyHr1pboIA071-iwMOdM06o1R82NSd-8A8C-qh8MxusjyRir5peiSao9XOqPCavqi2yKs5ut6Il6jcoSnjTH9DiCEYEUZVQ4mFbrIuvYqlB0JtsYlmVSKNINjzj0QQcmOArC8HbIUsFMB4-iI6RmwMfWY4uszQn7sp4rz0U?purpose=inline)
+
+[reactjsexample.com](https://reactjsexample.com/palettify-redefining-web-design-with-complete-themes-and-instant-previews/?utm_source=chatgpt.com)
+
+The workspace should be divided into three primary areas:
+
+| Area           | Purpose                                         |
+| -------------- | ----------------------------------------------- |
+| Top navigation | Logo, theme name, actions, export               |
+| Left sidebar   | Palette, color settings, presets, customization |
+| Main canvas    | Interactive dashboard preview                   |
+
+The preview canvas should occupy the largest portion of the screen.
+
+## **3.2 Main application layout**
+
+ColorStudio BI
+
+Theme Studio
+
+My Theme
+
+Undo
+
+Redo
+
+Preview
+
+Export JSON
+
+Theme Controls
+
+Primary Color
+
+\#FF865B
+
+Background
+
+\#F5F6FA
+
+Data Colors
+
+Live Preview
+
+Revenue
+
+### **$486K**
+
+Conceptual workspace layout. The final application should provide a much richer and interactive dashboard preview.
+
+### **Top navigation**
+
+Include:
+
+- Application logo and name.
+- Theme name editable field.
+- Undo button.
+- Redo button.
+- Reset theme button.
+- Preview full-screen button.
+- Import theme button.
+- Export theme button.
+- Download JSON button.
+
+### **Navigation behavior**
+
+The navigation should remain visible while the user works.
+
+Export should be the most prominent action in the toolbar.
+
+# **4. Core Features**
+
+## **Feature 1 — Live Power BI dashboard preview**
+
+The most important feature of the entire application.
+
+The user must see an actual dashboard-style preview that dynamically changes whenever the selected theme changes.
+
+The preview should not be a static image.
+
+It must be built with actual HTML, CSS, SVG and chart rendering libraries.
+
+### **Dashboard layout**
+
+Recreate the layout visible in the screenshots.
+
+[Mobile Sales Dashboard](https://images.openai.com/static-rsc-4/vInrEogD_oV80RAAfqf1wFbHDDljNCB5JMQNnvKaVQ0r32_7JU8TnCc16d2wMtQFC_Bs06nhfaSFHeqJ_ULG5xQ37P2hrKOsUC2NPorzxwxv0wqUvOg5ugnfuOqDmcT7rTNemxQkC0oEZBUrGS-_dJSVJfStK4KZ8l4J04rr2FY?purpose=inline)
+
+[Créer des tableaux de bord power bi, tableau et looker studio et automatiser les rapports](https://images.openai.com/static-rsc-4/kDw57733i1S0MW09wkbWwe5hgGI6tW0RYY-NJ5MVv_hGi0ea32VG2cfivAsKLFOvybrwA8bSmuX47bJ_c-fCpQrSAOyqYo3y-01OoRA0JWkcDyYPEKT1VM8Hh-WXxeBlVf1oaeO1TRCB3-OIlVGFjWWAAHwObuH8l3BA1FCvhoI?purpose=inline)
+
+[The Complete Guide to Power BI Themes + 12 Examples](https://images.openai.com/static-rsc-4/vpHleK43t8YnTYN4C3s1YASTSXSDr42QkzIuPbmC3zyO3rQYBi_-Aoo8oMjd0Nzkj79AwlH8n6W2U-4akoARM4FgFF2h5nCNkPLY6LP3PMipWmfsH39QqvvfchzytGJ-2zrwjFbJhj0L6KG27GDmGQ7lAuF5WmLl3rhpADN1BkU?purpose=inline)
+
+12
+
+### **Dashboard structure**
+
+#### **Row 1 — KPI cards**
+
+Four KPI cards.
+
+| Card            | Value | Description            |
+| --------------- | ----- | ---------------------- |
+| Revenue         | $486K | +9.2% vs last month    |
+| Online Share    | 58%   | +4 pts vs last month   |
+| Conversion Rate | 3.4%  | +0.3 pts vs last month |
+| Return Rate     | 4.1%  | -0.6 pts vs last month |
+
+Each card includes:
+
+- Title.
+- KPI value.
+- Change indicator.
+- Mini bar chart or sparkline.
+- Background color.
+- Border.
+- Rounded corners.
+- Shadow.
+- Hover effect.
+
+The first KPI card should use the primary accent color as the featured card style by default.
+
+Users should be able to change this behavior.
+
+#### **Row 2 — Main charts**
+
+**Revenue by day**
+
+[Chart copy-expand](https://images.openai.com/static-rsc-4/WwwYRBorwiJGeVMWVdYKIQ7zPuf3aU41HRpg-78IDSPsgTpdSVNTt_eFhD71WZTzWWWsmF35-G-B4R0TF7aFUgqRhB-B_ldPE2Ai-bP7WZdM1Ndz8nZZA_NDA6dDjrWSzUKpWhMs3eWu3ewbBcIbCL3vJdn6TDKDvYNoD-GoK4v8gC4oMh9eZnTfbpUZojqM?purpose=inline)
+
+Large chart panel with line chart and daily bars.
+
+**Orders by time**
+
+[Analysis of Restaurant Order Data: Unveiling Delivery Time Predictors and Payment Method Trends | by Amnasahar | Medium](https://images.openai.com/static-rsc-4/wE0ZBjuI4z_knndGv7kCduOgNzF-8pZRypUrV6ZjjHKiw5J-DQc1eoEpG3558D3LCfcjDPFKP89hoq-9vqN5U7xAcLPMe7fRpNKvhgITY7a4xKxapyvgS7SwZmF09OHpPjqmz-hVEc1gMR3kZu1UUSSwTskIk58wuepVz5opblQ?purpose=inline)
+
+Column chart with six time periods.
+
+#### **Revenue by day of month**
+
+- Smooth line chart.
+- Vertical background bars.
+- X-axis showing days 1–30.
+- Y-axis revenue values.
+- Tooltip.
+- Selected point indicator.
+- Grid lines.
+- Axis colors controlled by theme.
+- Line color controlled by theme.
+- Bar color controlled by theme.
+
+Sample data:
+
+| Day | Revenue |
+| --- | ------- |
+| 1   | 14K     |
+| 4   | 13K     |
+| 7   | 19K     |
+| 10  | 17K     |
+| 13  | 14K     |
+| 16  | 12K     |
+| 19  | 14K     |
+| 22  | 16K     |
+| 25  | 20K     |
+| 28  | 18K     |
+| 30  | 16K     |
+
+The chart should use realistic interpolated data across all 30 days.
+
+#### **Orders by time of day**
+
+Bar chart.
+
+- 8 AM: 340
+- 10 AM: 610
+- 12 PM: 720
+- 2 PM: 980
+- 4 PM: 640
+- 6 PM: 410
+
+Features:
+
+- Dynamic bar colors.
+- Selected bar highlight.
+- Gradient fill.
+- Tooltip.
+- Data labels.
+- Axis styling.
+
+#### **Customers by city**
+
+Create a hexagon-based visualization resembling the reference screenshot.
+
+Cities:
+
+- Mumbai — 5.2K
+- Delhi — 3.4K
+- Pune — 1.9K
+
+Use hexagonal SVG shapes or another high-quality hexagon visualization.
+
+The hexagon color intensity should depend on the theme's accent palette.
+
+This should be an actual rendered visualization, not a decorative image.
+
+## **Row 3 — Lower dashboard panels**
+
+### **Panel 1: Online vs stores**
+
+Title:
+
+Online pulled ahead of stores
+
+Values:
+
+- Stores and partners: $204K
+- Online: $282K
+
+Include:
+
+- Timeline-style comparison chart.
+- Day ranges.
+- Tooltip.
+- Data comparison.
+- Dynamic colors.
+
+### **Panel 2: Revenue growth by channel**
+
+Title:
+
+Mobile app grew fastest
+
+Data:
+
+| Channel    | Revenue | Growth |
+| ---------- | ------- | ------ |
+| Web store  | $168K   | +7.4%  |
+| Retail     | $136K   | +2.2%  |
+| Mobile app | $114K   | +24.6% |
+| Partners   | $68K    | -1.8%  |
+
+Features:
+
+- Ranked list.
+- Horizontal progress bars.
+- Growth indicators.
+- Dynamic chart palette.
+- Hover effect.
+
+### **Panel 3: Revenue share**
+
+Title:
+
+Web store is the largest channel
+
+Create a donut chart.
+
+| Channel  | Share |
+| -------- | ----- |
+| Web      | 35%   |
+| Retail   | 28%   |
+| App      | 23%   |
+| Partners | 14%   |
+
+Include:
+
+- Donut chart.
+- Center value.
+- Legend.
+- Dynamic colors.
+- Tooltip.
+
+# **5. Dashboard Theme Controls**
+
+Users should be able to control the dashboard theme without needing to understand Power BI JSON.
+
+## **5.1 Color customization panel**
+
+The left sidebar must include the following sections.
+
+### **A. Primary accent color**
+
+Control the primary theme color.
+
+Allow:
+
+- Color picker.
+- Hex input.
+- RGB input.
+- HSL input.
+- Copy color.
+- Reset.
+
+The primary accent should influence:
+
+- Main KPI card.
+- Primary chart line.
+- Active chart bars.
+- Active selection.
+- Highlighted labels.
+- Accent borders.
+- Buttons.
+- Selected states.
+
+### **B. Secondary accent color**
+
+Controls secondary UI and chart accent color.
+
+### **C. Dashboard background**
+
+Users can customize:
+
+- Main dashboard background.
+- Canvas background.
+- Card background.
+- Secondary card background.
+
+### **D. Text colors**
+
+Controls:
+
+- Primary text.
+- Secondary text.
+- Muted text.
+- Heading text.
+
+### **E. Border colors**
+
+Controls:
+
+- Card borders.
+- Chart borders.
+- Divider colors.
+- Input borders.
+
+### **F. Chart data colors**
+
+Allow users to edit up to 12 data colors.
+
+Each color must have:
+
+- Color picker.
+- Hex input.
+- Copy button.
+- Remove button.
+- Drag-and-drop reorder.
+- Add color button.
+
+Example palette:
+
+### **G. Typography**
+
+Allow users to configure:
+
+- Font family.
+- Heading font size.
+- KPI font size.
+- Chart title font size.
+- Body font size.
+- Axis label font size.
+- Font weight.
+
+Provide common fonts:
+
+- Segoe UI.
+- Arial.
+- Inter.
+- Roboto.
+- Aptos.
+- Helvetica.
+- Verdana.
+
+### **H. Card styling**
+
+Controls:
+
+- Card border radius.
+- Card shadow.
+- Card border width.
+- Card opacity.
+- Card padding.
+- Card background.
+
+### **I. Dashboard styling**
+
+Controls:
+
+- Dashboard background.
+- Dashboard padding.
+- Chart spacing.
+- Panel padding.
+- Grid spacing.
+- Layout density.
+
+### **J. Chart styling**
+
+Controls:
+
+- Chart line thickness.
+- Chart bar radius.
+- Chart opacity.
+- Grid line visibility.
+- Axis visibility.
+- Data label visibility.
+- Tooltip style.
+- Legend position.
+
+# **6. Theme Presets Library**
+
+Create a large professionally designed theme library.
+
+Minimum 40 built-in themes.
+
+These must be actual working presets.
+
+Selecting a theme instantly updates the entire dashboard.
+
+## **Theme categories**
+
+### **Professional**
+
+- Corporate Blue
+- Executive Navy
+- Modern Business
+- Enterprise Gray
+- Professional Indigo
+- Finance Blue
+
+### **Nature**
+
+- Forest Green
+- Sage Garden
+- Ocean Blue
+- Earth Tones
+- Tropical
+- Mountain
+
+### **Minimal**
+
+- Minimal White
+- Minimal Gray
+- Monochrome
+- Black & White
+- Soft Neutral
+- Scandinavian
+
+### **Vibrant**
+
+- Sunset Orange
+- Coral
+- Purple Pop
+- Neon
+- Electric Blue
+- Colorful Modern
+
+### **Dark**
+
+- Midnight
+- Dark Purple
+- Dark Ocean
+- Dark Emerald
+- Dark Slate
+- Black Dashboard
+
+### **Pastel**
+
+- Pastel Pink
+- Pastel Green
+- Pastel Orange
+- Pastel Blue
+- Pastel Purple
+- Soft Rainbow
+
+### **Industry**
+
+- Finance
+- Sales
+- Healthcare
+- Retail
+- HR
+- Marketing
+- Logistics
+- Education
+
+### **Preset card design**
+
+Each preset should display:
+
+- Theme name.
+- Small color strip.
+- Background color.
+- Accent color.
+- 5–8 data colors.
+- Preview button.
+- Apply button.
+
+[Light Color Combinations (20 Palette Picks + Hex Codes)](https://images.openai.com/static-rsc-4/jVBUNxuasZW5pxe3X4YF0_S2PULCxwrhZiTkHPfxEO8HFHzTNXKYUNRIlBeUaVpS2QcHsbmb9H9dd3Lq3yWiZB5W_y_ry3oLNZBO1z7m6eGsekzXT4jyttwsCMeTHAYDixJBkSuT0YPpB4RaOLJ7O2KJuTt2wC4pWU7af7CVjAI?purpose=inline)
+
+[SaaS Project Management Onboarding Flow by Ronas IT | UI/UX Team on Dribbble](https://images.openai.com/static-rsc-4/OQIwr3eoNj0QJvhRZ0j0mjoZUUFAUkG42AXJslAZCxUd4KEcwIkP0roAd0PHFUGljg7mu-pVYM6u5rd9CSC78Jp5S-IysHGJScSG9XJ9PLSIzWNZSqH9GlWdq7AnBidV8Mnu5mEH9XYL3dZeUZr2J1qdtmfvxBP-JcfJiI97j7c?purpose=inline)
+
+[color palette by Alex Voitenko for Voit Team on Dribbble](https://images.openai.com/static-rsc-4/4QtrAzOwydHJaQoTxnjYId4GtwPidt5RzY5k1cecszDV1MdYnUCGHK0PSs89zp4KcK6vSaMEGTKE9PrUbpNof7Nx02jg5YQzLyCid3RGqiHUl9vo7N8iYP72jeZhs4QuHQenSL82PcpSKFOpMi2m3p_qmFMcNTBD-iEYCM0o928?purpose=inline)
+
+12
+
+### **Preset interactions**
+
+- Hover → visual preview.
+- Click → apply.
+- Favorite → save locally.
+- Search → filter.
+- Category filter → filter.
+- Random theme → generate a palette.
+
+# **7. Palette Generator**
+
+Create an automatic palette generator.
+
+Users can generate color palettes without manually choosing colors.
+
+## **Palette generation modes**
+
+### **Mode 1 — Random palette**
+
+Generate a balanced palette using color harmony rules.
+
+### **Mode 2 — Color harmony**
+
+Generate combinations using:
+
+- Complementary.
+- Analogous.
+- Triadic.
+- Split complementary.
+- Tetradic.
+- Monochromatic.
+
+### **Mode 3 — Start with one color**
+
+User selects one color.
+
+The application automatically generates:
+
+- Primary color.
+- Secondary color.
+- Accent colors.
+- Data color palette.
+- Background color.
+- Card color.
+- Text color.
+
+### **Mode 4 — Generate pastel palette**
+
+Generate soft colors.
+
+### **Mode 5 — Generate dark palette**
+
+Generate dark dashboard themes.
+
+### **Mode 6 — Generate professional palette**
+
+Generate business-friendly colors.
+
+### **Generator buttons**
+
+- Generate.
+- Regenerate.
+- Apply.
+- Save.
+- Copy palette.
+- Export JSON.
+
+# **8. Image-to-Color Palette Extraction**
+
+Users should be able to upload an image and extract a professional dashboard palette from it.
+
+[Image Color Picker: Extract Colors from Any Image (2026)](https://images.openai.com/static-rsc-4/vMs4xU0907D2DYdl-L7Z7Nly03dHtPUovu2DiSXYhweicxMQmYbDS82P4sXTcTsQzmhN8Mam7iqRXsnlixmTI4Uphth9EyW7Ly9jINMvvevJkPg73nFuX5KZgNxT17NaO1-xgrv3IGPglJgXtRHo0wfb9L3tMhr4S6SJXuCHM5Y?purpose=inline)
+
+[Solve Kirkjufell Mountain, Iceland (Small) jigsaw puzzle online with 99 pieces](https://images.openai.com/static-rsc-4/1bduwk4VnLqV7mqoeEmFqGwVSwlSnN6EH2EMle0SMtHh3yuN2-HMQJXczoXRdm1ZsXRyUt_ZuCwyTk1NSHwwtpKj8C7p0V46qV9W_BzzMbnmbvsjko8FhFIp8Nj295YIM-mgrM-wqVLZqySFNMhI8FZFizXiqXZsBGHgdRPeSk0?purpose=inline)
+
+[100 color combination ideas and examples | Canva](https://images.openai.com/static-rsc-4/CM8PuNraa9eAoiy0Bzb7Cn6VCd22njeTGxydMIjBjhTLKRi63dsoT1k-Eb7RhUZrcJ7q6n-KfU8q3G8CVtoyHf-WyleNXfCqXB_2uAS0VAXfv3Rxsz5-vLc25AZ1T1OM1fIy7dh69lQfuj7CFSsmxc4WjmJ2gZfGq6V3sC5EQjQ?purpose=inline)
+
+14
+
+### **Upload support**
+
+- PNG.
+- JPG.
+- JPEG.
+- WEBP.
+
+### **Workflow**
+
+1. User uploads an image.
+2. Application processes the image locally in the browser.
+3. Extract dominant colors.
+4. Extract secondary colors.
+5. Generate a harmonious palette.
+6. Assign palette colors to dashboard theme roles.
+7. Display the generated theme.
+8. Apply the theme to the dashboard.
+9. Download the JSON.
+
+### **Image extraction algorithm**
+
+Use a browser-based color extraction method such as:
+
+- Color quantization.
+- K-means clustering.
+- Median-cut palette extraction.
+
+Avoid uploading the image to a server.
+
+### **User controls**
+
+- Extract 5 colors.
+- Extract 8 colors.
+- Extract 12 colors.
+- Remove color.
+- Replace color.
+- Reorder palette.
+- Generate harmony from extracted colors.
+
+# **9. Color Contrast & Accessibility**
+
+Include an accessibility checker.
+
+Every theme should be evaluated for:
+
+- Text/background contrast.
+- KPI contrast.
+- Chart label readability.
+- Color distinguishability.
+- Light theme visibility.
+- Dark theme visibility.
+
+Display contrast ratios for:
+
+- Primary text vs background.
+- Secondary text vs background.
+- Accent vs background.
+- Card text vs card background.
+
+Show status:
+
+- Good.
+- Needs improvement.
+- Poor contrast.
+
+Offer a one-click suggestion to improve contrast.
+
+Use WCAG contrast guidelines where applicable.
+
+# **10. Import Existing Power BI Themes**
+
+Users should be able to upload an existing theme JSON file.
+
+### **Import functionality**
+
+Accept:
+
+`.json`
+
+### **Import process**
+
+1. User selects a theme file.
+2. Validate the JSON structure.
+3. Parse theme fields.
+4. Extract available colors.
+5. Map supported settings to the application.
+6. Update the dashboard preview.
+7. Allow further customization.
+8. Export the updated theme.
+
+### **Handle errors**
+
+- Invalid JSON.
+- Unsupported theme structure.
+- Missing colors.
+- Unexpected properties.
+- Empty files.
+- File size limits.
+
+Do not silently overwrite the user's current theme.
+
+Ask for confirmation before replacing the active theme.
+
+# **11. Export Power BI Theme JSON**
+
+Export must produce a real, valid Power BI theme file, not a decorative JSON example.
+
+Microsoft documents report themes as JSON-based configurations that can control report colors and default visual styling.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
+
+Microsoft Learn+1
+
+
+
+### **Export actions**
+
+- Download JSON.
+- Copy JSON.
+- Export with filename.
+- Preview JSON.
+- Validate JSON.
+
+### **Default filename**
+
+`ColorStudioBI_Theme.json`
+
+### **JSON fields**
+
+The theme engine should support relevant properties such as:
+
+- name.
+- dataColors.
+- background.
+- foreground.
+- tableAccent.
+- good.
+- neutral.
+- bad.
+- maximum.
+- minimum.
+- center.
+- visualStyles.
+- textClasses.
+- color-related visual defaults.
+
+### **Example export structure**
+
+```
+{
+  "name": "ColorStudio BI - Sunset",
+  "dataColors": [
+    "#FF865B",
+    "#F6B09A",
+    "#FAD2C4",
+    "#E8A186",
+    "#26354A",
+    "#90B0D2",
+    "#A9C3A6",
+    "#D9E8D4"
+  ],
+  "background": "#F5F6FA",
+  "foreground": "#172033",
+  "tableAccent": "#FF865B",
+  "good": "#15803D",
+  "neutral": "#EAB308",
+  "bad": "#DC2626"
+}
+```
+
+This is a simplified example; the implementation should produce schema-compatible theme JSON.
+
+### **Export validation**
+
+Before downloading:
+
+- Validate JSON syntax.
+- Ensure color fields are correctly formatted.
+- Ensure required theme fields are present.
+- Ensure no invalid values are generated.
+- Ensure file can be imported into Power BI Desktop.
+
+# **12. Theme JSON Editor**
+
+Add an advanced JSON editor.
+
+### **Layout**
+
+- Code editor.
+- Live preview.
+- Validation messages.
+
+### **Features**
+
+- Syntax highlighting.
+- JSON formatting.
+- Copy.
+- Download.
+- Reset.
+- Validate.
+- Auto-update preview when supported JSON changes.
+
+Use Monaco Editor or a lightweight equivalent.
+
+### **Two-way synchronization**
+
+This is important.
+
+The theme must synchronize between:
+
+- Visual theme controls.
+- JSON editor.
+- Dashboard preview.
+
+If the user changes a color in the left sidebar, JSON updates.
+
+If the user changes a color in JSON, the sidebar and dashboard preview update where supported.
+
+# **13. Theme Saving System**
+
+No account or backend database is required.
+
+Use browser local storage.
+
+### **Saved themes**
+
+Allow users to:
+
+- Save a theme.
+- Rename a theme.
+- Duplicate a theme.
+- Delete a theme.
+- Apply saved theme.
+- Export saved theme.
+
+### **Storage**
+
+Store:
+
+- Theme name.
+- Colors.
+- Typography.
+- Chart settings.
+- Dashboard settings.
+- Preset information.
+- Created date.
+- Modified date.
+
+### **Important**
+
+Saved themes must persist after refreshing the website.
+
+Use local storage or IndexedDB if storage requirements grow.
+
+Provide an option to export saved themes or clear local saved data.
+
+# **14. Undo & Redo**
+
+Implement working undo and redo.
+
+Track state changes for:
+
+- Colors.
+- Presets.
+- Typography.
+- Card styling.
+- Chart styling.
+- Layout.
+- JSON modifications.
+
+Requirements:
+
+- Undo.
+- Redo.
+- Keyboard shortcuts.
+- Maximum history depth of approximately 50 changes.
+- Avoid recording every keystroke as a separate history entry where possible.
+
+Keyboard shortcuts:
+
+- `Ctrl + Z` → Undo.
+- `Ctrl + Shift + Z` → Redo.
+- `Ctrl + Y` → Redo.
+
+# **15. Full-Screen Preview**
+
+Provide a full-screen dashboard preview.
+
+### **Features**
+
+- Hide theme controls.
+- Expand dashboard canvas.
+- Display dashboard only.
+- Exit preview.
+- Reset preview zoom.
+
+Allow users to see the dashboard as if it were a finished report.
+
+# **16. Theme Preview Modes**
+
+Create different preview layouts.
+
+### **Preview Mode 1 — Revenue dashboard**
+
+The primary dashboard shown in the reference screenshots.
+
+### **Preview Mode 2 — Sales dashboard**
+
+- Sales KPI.
+- Profit KPI.
+- Orders KPI.
+- Monthly sales chart.
+- Regional sales chart.
+- Product category chart.
+
+### **Preview Mode 3 — Finance dashboard**
+
+- Revenue.
+- Expenses.
+- Profit.
+- Budget vs actual.
+- Cash flow.
+
+### **Preview Mode 4 — HR dashboard**
+
+- Headcount.
+- Employee turnover.
+- Hiring.
+- Department distribution.
+
+### **Preview Mode 5 — Marketing dashboard**
+
+- Campaign performance.
+- CTR.
+- Conversion.
+- Traffic.
+
+All preview modes must dynamically use the same theme configuration.
+
+# **17. Layout Customization**
+
+Allow the user to change the preview dashboard layout.
+
+### **Options**
+
+- Compact.
+- Comfortable.
+- Spacious.
+
+### **Dashboard options**
+
+- 3-column layout.
+- 4-column layout.
+- KPI card width.
+- Chart card size.
+- Dashboard padding.
+- Card spacing.
+- Grid spacing.
+
+### **Reset**
+
+Provide a reset-layout button.
+
+The default layout must closely follow the screenshots.
+
+# **18. Application Pages**
+
+This should be primarily a single-page application, but with supporting pages.
+
+## **Page 1 — Theme Studio**
+
+Primary application
+
+The main theme editor.
+
+Includes:
+
+- Sidebar controls.
+- Dashboard canvas.
+- Top navigation.
+- Theme presets.
+- Color picker.
+- Export functionality.
+- Import functionality.
+
+## **Page 2 — Theme Gallery**
+
+A library of all built-in themes.
+
+Includes:
+
+- Search.
+- Categories.
+- Color filters.
+- Preview.
+- Apply.
+- Favorite.
+
+## **Page 3 — My Themes**
+
+Locally saved themes.
+
+Includes:
+
+- Saved themes.
+- Edit.
+- Rename.
+- Duplicate.
+- Delete.
+- Export.
+
+## **Page 4 — About**
+
+Simple page explaining the tool.
+
+No unnecessary content or marketing-heavy layout.
+
+## **Page 5 — Privacy**
+
+Explain:
+
+- Image extraction is performed locally.
+- Themes are stored locally.
+- No user account is required.
+- No payment is required.
+- No theme data needs to be sent to a server.
+
+# **19. Responsive Design**
+
+### **Desktop**
+
+Primary target: Desktop monitor and laptop.
+
+- Full sidebar.
+- Large dashboard canvas.
+- Top navigation.
+- Two-column workspace where appropriate.
+
+### **Tablet**
+
+- Collapsible sidebar.
+- Scrollable dashboard canvas.
+- Responsive card layouts.
+
+### **Mobile**
+
+- Sidebar becomes bottom drawer or collapsible panel.
+- Dashboard preview may be horizontally scrollable.
+- Color controls optimized for touch.
+- Top navigation compact.
+- Export button accessible.
+
+The app should not attempt to compress the dashboard excessively on small screens.
+
+# **20. Recommended Tech Stack**
+
+| Component                | Technology                          |
+| ------------------------ | ----------------------------------- |
+| Framework                | React                               |
+| Language                 | TypeScript                          |
+| Build tool               | Vite                                |
+| Styling                  | Tailwind CSS                        |
+| UI components            | shadcn/ui                           |
+| Icons                    | Lucide                              |
+| Chart library            | Recharts                            |
+| Hex visualization        | SVG-based custom component          |
+| Color picker             | Custom picker or React color picker |
+| JSON editor              | Monaco Editor                       |
+| State management         | Zustand                             |
+| Theme storage            | LocalStorage / IndexedDB            |
+| Image palette extraction | Browser-based color extraction      |
+| Animations               | Framer Motion                       |
+| Deployment               | Vercel                              |
+
+### **Why this stack?**
+
+- React allows reusable dashboard components.
+- TypeScript improves reliability of the theme system.
+- Recharts is suitable for dynamic chart previews.
+- Zustand makes theme state synchronization straightforward.
+- Tailwind allows fast design iteration.
+- Monaco Editor provides a professional JSON editor.
+- Local storage avoids the need for accounts and databases.
+
+# **21. Architecture**
+
+\#chatgpt-mermaid-\_r_1ls\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_1ls\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1ls\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_1ls\_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-\_r_1ls\_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_1ls\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_1ls\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_1ls\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_1ls\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_1ls\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_1ls\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_1ls\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_1ls\_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_1ls\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_1ls\_ p{margin:0;}#chatgpt-mermaid-\_r_1ls\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_1ls\_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_1ls\_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_1ls\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_1ls\_ .label text,#chatgpt-mermaid-\_r_1ls\_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_1ls\_ .node rect,#chatgpt-mermaid-\_r_1ls\_ .node circle,#chatgpt-mermaid-\_r_1ls\_ .node ellipse,#chatgpt-mermaid-\_r_1ls\_ .node polygon,#chatgpt-mermaid-\_r_1ls\_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_1ls\_ .rough-node .label text,#chatgpt-mermaid-\_r_1ls\_ .node .label text,#chatgpt-mermaid-\_r_1ls\_ .image-shape .label,#chatgpt-mermaid-\_r_1ls\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_1ls\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_1ls\_ .rough-node .label,#chatgpt-mermaid-\_r_1ls\_ .node .label,#chatgpt-mermaid-\_r_1ls\_ .image-shape .label,#chatgpt-mermaid-\_r_1ls\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_1ls\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_1ls\_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_1ls\_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_1ls\_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-\_r_1ls\_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-\_r_1ls\_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_1ls\_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_1ls\_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_1ls\_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-\_r_1ls\_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-\_r_1ls\_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_1ls\_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_1ls\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_1ls\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-\_r_1ls\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_1ls\_ .icon-shape,#chatgpt-mermaid-\_r_1ls\_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-\_r_1ls\_ .icon-shape p,#chatgpt-mermaid-\_r_1ls\_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-\_r_1ls\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_1ls\_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-\_r_1ls\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_1ls\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_1ls\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_1ls\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_1ls\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_1ls\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_1ls\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ls\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_1ls\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_1ls\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_1ls\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-\_r_1ls\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_1ls\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_1ls\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-\_r_1ls\_ .node rect,#chatgpt-mermaid-\_r_1ls\_ .node circle,#chatgpt-mermaid-\_r_1ls\_ .node ellipse,#chatgpt-mermaid-\_r_1ls\_ .node polygon,#chatgpt-mermaid-\_r_1ls\_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_1ls\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_1ls\_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_1ls\_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_1ls\_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-\_r_1ls\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Theme StudioTheme State ManagerColor ControlsTheme PresetsJSON EditorDashboard PreviewTheme Export EngineLocal Theme StorageImage UploadPalette ExtractionImport JSONTheme ParserCharts and KPI CardsPower BI Theme JSON
+
+# **22. Theme State Structure**
+
+The entire application should use a central theme state.
+
+Example:
+
+```
+interface DashboardTheme {
+  name: string;
+
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    canvas: string;
+    card: string;
+    cardSecondary: string;
+    text: string;
+    textSecondary: string;
+    muted: string;
+    border: string;
+    dataColors: string[];
+  };
+
+  typography: {
+    fontFamily: string;
+    headingSize: number;
+    bodySize: number;
+    chartTitleSize: number;
+    axisSize: number;
+    fontWeight: number;
+  };
+
+  layout: {
+    density: "compact" | "comfortable" | "spacious";
+    cardRadius: number;
+    cardPadding: number;
+    chartGap: number;
+    dashboardPadding: number;
+  };
+
+  chartSettings: {
+    gridLines: boolean;
+    showLabels: boolean;
+    showLegend: boolean;
+    lineWidth: number;
+    barRadius: number;
+    tooltipStyle: "light" | "dark";
+  };
+}
+```
+
+Use a robust typed schema rather than storing loosely structured color strings.
+
+# **23. UI Components**
+
+Create reusable components:
+
+- `ThemeStudioLayout`
+- `TopToolbar`
+- `ThemeSidebar`
+- `ColorPickerControl`
+- `ColorInput`
+- `ColorPalette`
+- `PresetCard`
+- `PresetGallery`
+- `ImagePaletteExtractor`
+- `ThemePreview`
+- `DashboardCanvas`
+- `RevenueKpiCard`
+- `Sparkline`
+- `RevenueChart`
+- `OrdersChart`
+- `HexagonMap`
+- `OnlineVsStoresChart`
+- `ChannelGrowthChart`
+- `RevenueDonutChart`
+- `ThemeJsonEditor`
+- `ExportDialog`
+- `ImportDialog`
+- `AccessibilityPanel`
+- `SavedThemesPanel`
+- `PreviewModeSelector`
+- `FullScreenPreview`
+
+# **24. Animation & Interaction Design**
+
+Animations should be subtle and professional.
+
+### **Animation examples**
+
+- Dashboard color transition: 200–350 ms.
+- Card hover: subtle elevation.
+- Preset selection: smooth transition.
+- Color picker: soft popover animation.
+- Sidebar tabs: smooth transition.
+- Dashboard chart recoloring: animate smoothly.
+- Loading image palette extraction: animated progress indicator.
+
+Avoid:
+
+- Excessive animations.
+- Flashing colors.
+- Huge transitions.
+- Distracting background effects.
+- Heavy gradients on every card.
+
+# **25. Performance Requirements**
+
+- Initial load should be lightweight.
+- Dashboard preview should update without full page reload.
+- Color changes should not cause unnecessary chart re-rendering.
+- Image processing should be performed locally.
+- Large palettes should remain responsive.
+- JSON editor should not freeze the application.
+- Lazy load advanced editors where possible.
+- Keep preview charts responsive.
+
+# **26. Security & Privacy**
+
+Since this is a no-login and no-payment application:
+
+- No user accounts.
+- No authentication.
+- No payment integration.
+- No backend database required.
+- No unnecessary file uploads to servers.
+- Image processing should remain local.
+- JSON imports should be validated.
+- Uploaded files must not be executed.
+- Protect against malformed JSON.
+- Avoid unsafe HTML rendering.
+- Store user themes locally.
+- Provide a clear-local-data option.
+
+# **27. Testing Requirements**
+
+The vibe coder must test every feature.
+
+### **Theme testing**
+
+- Changing primary color.
+- Changing background.
+- Changing card color.
+- Changing text.
+- Changing all data colors.
+- Changing typography.
+- Changing card radius.
+- Changing dashboard layout.
+
+### **Palette testing**
+
+- Preset selection.
+- Random palette generation.
+- Color harmony.
+- Image extraction.
+- Palette editing.
+
+### **JSON testing**
+
+- Export.
+- Import.
+- Invalid JSON.
+- Missing color fields.
+- Valid JSON synchronization.
+- Copy to clipboard.
+
+### **Storage testing**
+
+- Save theme.
+- Refresh.
+- Rename.
+- Duplicate.
+- Delete.
+
+### **History testing**
+
+- Undo.
+- Redo.
+- Multiple changes.
+- Reset.
+
+### **Dashboard testing**
+
+- All charts recolor.
+- Tooltips.
+- Responsive layout.
+- Full-screen preview.
+- Multiple preview modes.
+
+### **Browser testing**
+
+- Chrome.
+- Edge.
+- Firefox.
+- Safari where supported.
+
+# **28. Implementation Instructions for the Vibe-Coding AI**
+
+The following section should be given directly to Cursor, Claude Code, Antigravity, Trae, or another coding agent.
+
+# BUILD COMPLETE APPLICATION: COLORSTUDIO BI
+
+Build a complete, fully functional, production-quality web application named **ColorStudio BI**.
+
+This is a browser-based Power BI theme designer inspired by the interface, color aesthetics, dashboard layout and theme-design functionality of [https://powerbistudio.com/studio](https://powerbistudio.com/studio).
+
+Do not create a simple landing page, static mockup, demo UI, or non-functional prototype. Build the actual working application.
+
+## PRODUCT REQUIREMENTS
+
+Create a professional theme editor for Power BI users that allows them to:
+
+- Design dashboard color themes.
+- Choose predefined color palettes.
+- Customize colors.
+- Generate palettes automatically.
+- Extract colors from uploaded images.
+- Preview colors on realistic interactive dashboards.
+- Edit dashboard typography.
+- Change dashboard card styling.
+- Change chart styling.
+- Import existing Power BI theme JSON.
+- Edit theme JSON.
+- Export valid Power BI theme JSON.
+- Save themes locally.
+- Undo and redo.
+- Full-screen dashboard preview.
+- Switch between multiple dashboard preview types.
+
+The website must be completely free.
+
+Do not implement login, signup, payment, subscription, credits, billing, or premium features.
+
+## VISUAL DESIGN
+
+Use the two supplied dashboard screenshots as the primary design reference for the dashboard canvas.
+
+The application must have a modern, elegant, premium SaaS-style interface.
+
+Design characteristics:
+
+- Light interface.
+- Soft gray and pastel backgrounds.
+- White dashboard cards.
+- Subtle shadows.
+- Rounded corners.
+- Carefully balanced spacing.
+- Clean typography.
+- Minimal borders.
+- Professional chart colors.
+- Smooth color transitions.
+- Large preview canvas.
+- Compact, functional control panel.
+
+The dashboard layout should closely recreate the reference screenshots, including the four KPI cards, daily revenue chart, time-of-day orders chart, city hexagon visualization, online-vs-store comparison, channel growth chart and donut chart.
+
+The dashboard must be real and interactive, built using components and charts, not an image.
+
+## TECHNOLOGY STACK
+
+Use:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide icons.
+- Recharts.
+- Zustand.
+- Framer Motion.
+- Monaco Editor.
+- LocalStorage or IndexedDB.
+
+Use a clean, modular component architecture.
+
+## APPLICATION STRUCTURE
+
+Build the application around a theme studio workspace.
+
+Top toolbar:
+
+- Application logo.
+- Editable theme name.
+- Undo.
+- Redo.
+- Reset.
+- Import JSON.
+- Full-screen preview.
+- Export JSON.
+
+Left sidebar:
+
+- Color controls.
+- Presets.
+- Data colors.
+- Typography.
+- Dashboard settings.
+- Chart settings.
+- Accessibility.
+- JSON editor.
+- Image palette extraction.
+
+Main workspace:
+
+- Realistic revenue dashboard preview.
+- Multiple preview dashboards.
+- Interactive charts.
+- Responsive dashboard layout.
+
+## THEME SYSTEM
+
+Implement a centralized theme state.
+
+All theme settings must synchronize between:
+
+- Color controls.
+- Dashboard preview.
+- JSON editor.
+- Presets.
+- Import system.
+- Export system.
+
+Every theme change must update the dashboard immediately without reloading the page.
+
+## COLOR CONTROLS
+
+Implement functional color pickers with:
+
+- Hex inputs.
+- RGB inputs.
+- Color picker.
+- Copy color.
+- Reset.
+
+Allow customization of:
+
+- Primary color.
+- Secondary color.
+- Accent.
+- Dashboard background.
+- Canvas.
+- Card.
+- Secondary card.
+- Text.
+- Secondary text.
+- Muted text.
+- Border.
+- Up to 12 data colors.
+
+## THEME PRESETS
+
+Create at least 40 polished, distinct theme presets.
+
+Include:
+
+- Professional.
+- Nature.
+- Minimal.
+- Vibrant.
+- Dark.
+- Pastel.
+- Industry-specific.
+
+Each preset must contain complete theme settings, not just an accent color.
+
+Include search, category filtering, preview and apply functionality.
+
+## DASHBOARD PREVIEW
+
+Build a realistic dashboard resembling the supplied reference screenshots.
+
+The dashboard should include:
+
+1. Revenue KPI.
+2. Online share KPI.
+3. Conversion rate KPI.
+4. Return rate KPI.
+5. Daily revenue chart.
+6. Orders by time-of-day chart.
+7. Customers by city hexagon chart.
+8. Online versus stores chart.
+9. Channel revenue growth chart.
+10. Revenue share donut chart.
+
+Use realistic sample data.
+
+The charts must use the current theme colors.
+
+Implement tooltips, legends, data labels, smooth color transitions and responsive sizing.
+
+## IMAGE PALETTE EXTRACTION
+
+Allow image uploads for PNG, JPG, JPEG and WEBP.
+
+Extract dominant colors using a browser-based algorithm.
+
+Do not upload images to a server.
+
+Generate a usable theme from the extracted palette.
+
+Allow users to reorder, edit and remove extracted colors.
+
+## PALETTE GENERATOR
+
+Implement:
+
+- Random palettes.
+- Complementary palettes.
+- Analogous palettes.
+- Triadic palettes.
+- Split complementary palettes.
+- Monochromatic palettes.
+- Pastel palettes.
+- Dark palettes.
+- Professional palettes.
+
+Generated palettes must be applied to the dashboard immediately.
+
+## THEME IMPORT
+
+Allow importing existing Power BI theme JSON.
+
+Validate JSON.
+
+Parse supported theme properties.
+
+Map colors and supported settings to the application's theme state.
+
+Show appropriate errors for malformed JSON.
+
+Never silently overwrite the user's current theme.
+
+## THEME EXPORT
+
+Generate a valid Power BI theme JSON file.
+
+Implement:
+
+- Download JSON.
+- Copy JSON.
+- JSON preview.
+- Validation.
+- Filename customization.
+
+Support relevant theme properties including dataColors, background, foreground, tableAccent, good, neutral, bad and supported visualStyles.
+
+Generate schema-compatible JSON and avoid invalid properties.
+
+## JSON EDITOR
+
+Implement a functional Monaco Editor.
+
+Features:
+
+- Syntax highlighting.
+- Format JSON.
+- Copy.
+- Download.
+- Validation.
+- Two-way synchronization with theme controls and preview for supported properties.
+
+## LOCAL STORAGE
+
+Allow saving themes locally.
+
+Implement:
+
+- Save.
+- Rename.
+- Duplicate.
+- Delete.
+- Load.
+- Export.
+
+Themes must persist after refreshing the browser.
+
+## UNDO AND REDO
+
+Implement a state history system.
+
+Support Ctrl+Z, Ctrl+Shift+Z and Ctrl+Y.
+
+Track meaningful changes.
+
+## FULL SCREEN PREVIEW
+
+Allow the user to view the dashboard without editor panels.
+
+Support exiting preview mode.
+
+## PREVIEW DASHBOARDS
+
+Include:
+
+- Revenue dashboard.
+- Sales dashboard.
+- Finance dashboard.
+- HR dashboard.
+- Marketing dashboard.
+
+All must use the current theme.
+
+## ACCESSIBILITY
+
+Implement contrast checking for text and background colors.
+
+Show contrast ratios and recommendations.
+
+Use WCAG contrast guidance where applicable.
+
+## RESPONSIVE DESIGN
+
+Desktop is the primary target.
+
+Support tablet and mobile with responsive controls.
+
+The dashboard canvas can scroll horizontally on smaller screens when necessary.
+
+Do not destroy the dashboard layout by compressing every chart into a tiny mobile grid.
+
+## PRIVACY
+
+No login.
+
+No signup.
+
+No payment.
+
+No database.
+
+No user data collection for theme creation.
+
+Image processing should be local.
+
+Theme saving should use local browser storage.
+
+## CODE QUALITY
+
+Use reusable components.
+
+Use typed interfaces.
+
+Separate:
+
+- UI components.
+- Theme logic.
+- Presets.
+- Color algorithms.
+- JSON import/export.
+- Chart components.
+- State management.
+- Utilities.
+
+Do not put the entire application inside one component.
+
+Do not create fake buttons.
+
+Do not create placeholder actions.
+
+Do not use static screenshots for the dashboard.
+
+Do not leave features unfinished.
+
+## EXECUTION
+
+Build the entire application in one cohesive implementation.
+
+Start by setting up the project and architecture.
+
+Then implement the workspace, theme state, dashboard, charts, controls, presets, generator, image extraction, import/export, JSON editor, local saving, history and responsive layout.
+
+Run the application.
+
+Fix build errors.
+
+Fix TypeScript errors.
+
+Fix broken interactions.
+
+Test all major features.
+
+The final result should be a polished, fully functional Power BI theme-design tool that users can open and immediately use without registration or payment.
+
+Prioritize design quality, functionality, color consistency, realistic dashboard previews and export reliability.
+
+# **29. What the finished website should feel like**
+
+[Palettify: Redefining Web Design with Complete Themes and Instant Previews](https://images.openai.com/static-rsc-4/mQPupyHr1pboIA071-iwMOdM06o1R82NSd-8A8C-qh8MxusjyRir5peiSao9XOqPCavqi2yKs5ut6Il6jcoSnjTH9DiCEYEUZVQ4mFbrIuvYqlB0JtsYlmVSKNINjzj0QQcmOArC8HbIUsFMB4-iI6RmwMfWY4uszQn7sp4rz0U?purpose=inline)
+
+[Customizing the appearance of modular embeds | Metabase Documentation](https://images.openai.com/static-rsc-4/KMuWpKTWjoXchAiC9MWrHbly9Mk1XqRt_k7Ywl6HGkKkQcljIpT3UPC-6IVWzKPAXAdpbmIvQ_eWA63MvLink7ndo4UJkz6c4blHmgeAk2fhj2o4KQKrud6y7hYQ_-gKhzrjEC8FODm4_RNIn8XDyZ5mPC1Jl-to9r4cLzP8il8?purpose=inline)
+
+13
+
+The user opens the website and sees the dashboard, not a complicated onboarding process.
+
+They select a green palette.
+
+[FlowGrid.ai – SaaS Analytics Dashboard UI by Alishba Rashid on Dribbble](https://images.openai.com/static-rsc-4/_TcK_iwV-ywv_oSh6XCeu8IoMZjMwX14PwYPpee8iayUSQX0hUcSZSa0oC-EaCgkvAMoeAb2LoX0mcevsn--TbSVIn6d7GOMTTIWNLFb7-aA5YaZSTnW9KOv3BKoPQdNw6tuiBwbf8rLNeyl1nNqWyaewMwPoTzphXDhQbJMngw?purpose=inline)
+
+[Honeydew Color Palette Ideas (21 Picks + Hex)](https://images.openai.com/static-rsc-4/goCod1yh8C3nHBRrIfQfdIVrTYw_VpVRbl954jimcWgNiy9BtGCURBouNCsvvyt-t_O8WvwTvQjcswd9mH_yvJgTxnpaLklHEppuqbadtuVAKh1Hhu4TRSLHUwVUMtLxskuFESJ_-5jA2FjJjTgdIGo4GXEDW9XOrP3rDsqsXFc?purpose=inline)
+
+[Marketing Dashboard by Prixite on Dribbble](https://images.openai.com/static-rsc-4/LzDopqXzjRy3f7geLDQTFm2Vc-mqLVTSQNFhviKUPdAclDffphhhChjSUdqt3adKOfMG2GnWt-uRpV0lg3Z3yZS0Ao0QaGNwFuofHj_RwDt7decOeMoNREVUT3a4PTX0w8otuCXqCkc82xnx5Nd0wsWpmdMZWJrI7KD2RDmQ5ls?purpose=inline)
+
+15
+
+The dashboard immediately changes to green.
+
+They select an orange palette.
+
+[SaaS Analytics Overview Dashboard by Shova Ghosh on Dribbble](https://images.openai.com/static-rsc-4/LVyW1ADzTNKigIUCmwHQsaUPm84ClOhaj9Xjq_3PIFXwv_j-wy4DAJnd7sXYtWGwQ3SB5a8YSEQbC2WJlHUIXZ0i93Ey-rCUBd4_DKeHpNB2PR7PiNglC4Kb7wyP0ZMzsYZRF9mWdrz7DTRQmU-07aoeHLARlZ7wW99sZgYeKoA?purpose=inline)
+
+[Maytech - Analytics Sales Dashboard by Frengky Simanjorang for Delibix on Dribbble](https://images.openai.com/static-rsc-4/N7RpOc-1iFNsfFddDSmaKD31CcpJ0_sYH-a1HXHBxo161WSibdqsHpmUtRdJMSzmIvEKdmQ3gVXMbC3arUujtbfw49mUjUPdGL1jD8n7GjnUSz2VOp0sZaX7SapOiGlLBxFFS9309Npt3AnF4vDctO2UWLn7Dxr4SZBfGrdF4Tk?purpose=inline)
+
+[Self-service analytics that scales - Omni Analytics](https://images.openai.com/static-rsc-4/1Bw0Hh-b1q00aZOiDUgW3WSI-zjWNdzKXdn1vf05VKE103kTvaEavbkO1k9nb5yNSYRRhiKCyyADcg8uXzEnFv-aFwN2ogEMG5KimYjFgxkpLCPGHWm3fUSnX1hIb-fzCvebGxcPlhjAChvniTHNX_xAnWyHm6E4eu8sDUR0oYo?purpose=inline)
+
+14
+
+The entire dashboard immediately changes to orange.
+
+They select dark mode.
+
+[OptiBase România | Automatizare Afaceri AI & Dezvoltare Software](https://images.openai.com/static-rsc-4/Hib0VLQl_j7sdMVK1LswSYwUVgJPIi0TMSVjixIaiDOPjgvpWLqDtMPHKXW-jeqFPISY7-0ZBzaJPPoIYGzOCV9sVfXq4tk95V_8fq9AG5ehIYGYD1GD-9oM_mb-761jNudwprd9WR7ULtyv1uDmTjblvsimvS5ZDBQ2_ifxZt8?purpose=inline)
+
+[Flexity.AI — Build Apps with AI | No-Code AI App Builder](https://images.openai.com/static-rsc-4/Nj5w4ClTPSb9EGdRXDhUHUDqvNUXZ8efhQKaS-ii0Aowxj31DPmxPcnnVHjvj8LB6POdr41gm1w8dsoP8XTy7mPiyJaJIcCAg2Z2X5-jxX1j1FYoomRQwXfYKJFoRtT1EM-aBgYgLvkf8tAYTIVop9anUo1IeJx70_Sxf_BE4cw?purpose=inline)
+
+[Business Intelligence & Web Solutions | JMDR Digital Solutions](https://images.openai.com/static-rsc-4/__gp4e2krkgx6uWUSUGrS6tDz5U9losxCC3fb_LSiMoRRf6HX5RZ_gf6wwQnBPtPp_0qukfucteK3Mx3_G0I_sTh3zcpOrqeuMbhs8anTBoEnDdkhXr_MGVFpaxz_H5JpEBJ1lVzWXHlQzS2XtfJ5CRQ-KT4i9YR_0Wi9q5Zpw4?purpose=inline)
+
+15
+
+The entire dashboard becomes dark.
+
+They upload an image.
+
+[Image-based Palette Exploration | Dizno by Heli Studio on Dribbble](https://images.openai.com/static-rsc-4/cEYH7ukQuOmKXhentKpQ9ff8t1G7FlMddUMuUvDmaK1pJqX1B_zvQyrS6mQOkLvv-lRWkWWvtHLCv4ypf0deaVeoKNK_UwE0FRrfQLX5AZG6thrEkYmPzFJR94A6Ah70BZKf3gF34mDJFkgMOxYQ-4HMTgVT4ZVIz9GG-K3b2VQ?purpose=inline)
+
+[Create a Vector Color Palette from Any Image](https://images.openai.com/static-rsc-4/ay1adsYChXyPLHeHdfhRNtH1a2ECaaRxOTSea4SL1CAM7412pXJ_8z1cL2-HNlJe7BDyQed-cuDlzY1KM3RpT-tWzcSHjkO_vP0QpR3ZvjNQ4TBwFjeEUXsPWe35D5VCfqMmFLP2W5ITzZA-Hkj82g3lQ9KDAxjTIvF82i_Bzl4?purpose=inline)
+
+[Image Color Palette Extractor — Extract Colors from Any Photo — ColorSwatches.org](https://images.openai.com/static-rsc-4/ENP5VJs3N-CRXM-CBCLwFzi4LuVNchbvj2rElQvUkn09ZtKTDOpcTtVBkKuFIF0e2XkBqLNn3brxk0TbvX3TRQkK8zqA7r9IKWdUDFbPDAopJvij5TWotcPa1hxx3WuRU_KZaKWnxdQ3ZUrmBJa_U_k8VLLEy_5JPw6DWZYcHY0?purpose=inline)
+
+12
+
+The app extracts colors and automatically creates a professional dashboard theme.
+
+They download a JSON file.
+
+They open Power BI Desktop and import the theme.
+
+That is the core product experience.
+
+## **30. My recommendation for the actual build**
+
+For this project, don't let the vibe-coding agent spend most of its effort on a marketing homepage.
+
+Build the Theme Studio directly as the main application.
+
+The highest-priority features are:
+
+1. Dashboard preview — the visual quality of the dashboard is the product.
+2. Global theme engine — every color change should affect the entire dashboard.
+3. Theme presets — users should get beautiful results instantly.
+4. Color customization — full control without editing code.
+5. JSON export — must produce usable Power BI theme files.
+6. Image palette extraction — a particularly useful feature for creating branded themes.
+7. JSON import and editor — useful for existing Power BI theme users.
+
+The original Power BI Theme JSON documentation is worth using as the technical foundation when implementing the export engine, since actual Power BI themes require compatible JSON structures rather than just a palette of hex values.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
+
+Microsoft Learn+1
+
+
+
+The biggest design priority is to recreate the visual quality of your screenshots: soft background + white cards + excellent spacing + one cohesive accent palette + a realistic dashboard.
+
+That will make the website feel like an actual professional dashboard design tool rather than just another color-picker website.

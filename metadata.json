@@ -1,0 +1,6 @@
+{
+  "name": "ColorStudio BI",
+  "description": "Free browser-based Power BI theme designer with live interactive dashboard previews, 45+ presets, palette generator, image color extraction, AI theme prompt, WCAG contrast checker, and Power BI JSON import/export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

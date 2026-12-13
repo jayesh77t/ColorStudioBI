@@ -1,0 +1,117 @@
+/*
+ * Splash screen shown while the app loads or refreshes. It lives in a separate file (not an inline
+ * <style>) so it works under the production Content-Security-Policy, and it is a plain sibling of
+ * #root so it paints before any JavaScript runs.
+ */
+#app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  opacity: 1;
+  transition: opacity 320ms ease, visibility 320ms ease;
+}
+
+#app-loader.app-loader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.app-loader__mark {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  width: 64px;
+  height: 64px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #0f172a;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+  animation: app-loader-float 1.8s ease-in-out infinite;
+}
+
+.app-loader__cell {
+  border-radius: 3px;
+  background: #fff;
+  opacity: 0.25;
+  animation: app-loader-cell 1.5s ease-in-out infinite;
+}
+
+/* Cells light up in a diagonal wave. */
+.app-loader__cell:nth-child(1) { animation-delay: 0s; }
+.app-loader__cell:nth-child(2),
+.app-loader__cell:nth-child(4) { animation-delay: 0.12s; }
+.app-loader__cell:nth-child(3),
+.app-loader__cell:nth-child(5),
+.app-loader__cell:nth-child(7) { animation-delay: 0.24s; }
+.app-loader__cell:nth-child(6),
+.app-loader__cell:nth-child(8) { animation-delay: 0.36s; }
+.app-loader__cell:nth-child(9) { animation-delay: 0.48s; }
+
+.app-loader__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app-loader__subtitle {
+  margin: -0.85rem 0 0;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.app-loader__bar {
+  position: relative;
+  width: 160px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.app-loader__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: #0f172a;
+  animation: app-loader-bar 1.2s ease-in-out infinite;
+}
+
+@keyframes app-loader-cell {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes app-loader-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes app-loader-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+/* Keep the loader, but stop the movement for people who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  #app-loader,
+  .app-loader__mark,
+  .app-loader__cell,
+  .app-loader__bar::after {
+    animation: none;
+    transition: none;
+  }
+  .app-loader__cell { opacity: 0.7; }
+  .app-loader__bar::after { width: 100%; }
+}

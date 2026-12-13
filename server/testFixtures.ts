@@ -1,0 +1,20 @@
+export const validAiTheme = {
+  name: 'Ocean Breeze',
+  isDark: false,
+  primary: '#0072B2',
+  secondary: '#56B4E9',
+  accent: '#F0E442',
+  background: '#F3F4F6',
+  canvas: '#F4F6F9',
+  card: '#FFFFFF',
+  cardSecondary: '#F8FAFC',
+  text: '#111827',
+  textSecondary: '#4B5563',
+  muted: '#6B7280',
+  border: '#E5E7EB',
+  good: '#15803D',
+  neutral: '#D97706',
+  bad: '#DC2626',
+  dataColors: ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#56B4E9', '#E69F00'],
+};
+

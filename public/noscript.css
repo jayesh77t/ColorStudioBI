@@ -1,0 +1,4 @@
+/* Loaded only when JavaScript is disabled: hide the splash so the <noscript> message is readable. */
+#app-loader {
+  display: none;
+}
